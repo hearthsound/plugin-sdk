@@ -93,6 +93,50 @@
         "type": "string"
       }
     },
+    "minServerVersion": {
+      "description": "Oldest Hearthsound server version that can host this plugin version, in SemVer.",
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "generatedPlaylists": {
+      "description": "Generated-playlist refresh capability; allowed only when the plugin provides discovery.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frequencies": {
+          "description": "Frequencies a user may pick; omitted means all five.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "hourly",
+              "daily",
+              "weekly",
+              "monthly",
+              "yearly"
+            ]
+          }
+        },
+        "default": {
+          "description": "Default frequency; omitted means daily when allowed, else the first allowed in the order hourly, daily, weekly, monthly, yearly.",
+          "enum": [
+            "hourly",
+            "daily",
+            "weekly",
+            "monthly",
+            "yearly"
+          ]
+        },
+        "timePrecision": {
+          "description": "Whether a user picks an exact time (minute) or only the hour (hour); omitted means hour.",
+          "enum": [
+            "minute",
+            "hour"
+          ]
+        }
+      }
+    },
     "permissions": {
       "description": "Host capabilities the plugin declares; empty when it needs none.",
       "type": "object",
@@ -322,6 +366,25 @@
           "required": [
             "catalog"
           ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "generatedPlaylists"
+        ]
+      },
+      "then": {
+        "required": [
+          "minServerVersion"
+        ],
+        "properties": {
+          "provides": {
+            "contains": {
+              "const": "discovery"
+            }
+          }
         }
       }
     }

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-22
+
+### Added
+
+- The `minServerVersion` manifest field, naming the oldest Hearthsound server
+  that can host a plugin version, and the `generatedPlaylists` manifest
+  section, declaring which refresh frequencies and time precision a discovery
+  plugin accepts; `hsplugin check` checks both.
+
 ## [0.5.0] - 2026-10-27
 
 ### Added
@@ -192,7 +201,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An `hsplugin pack` subcommand that writes a validated plugin to a
   `.hsplugin` archive.
 
-[Unreleased]: https://github.com/hearthsound/plugin-sdk/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/hearthsound/plugin-sdk/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.5.1
+[0.5.0]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.5.0
 [0.4.0]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.4.0
 [0.3.0]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.3.0
 [0.2.1]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.2.1
