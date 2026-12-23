@@ -1,5 +1,5 @@
 //! The catalog, metadata and artwork provider world of the
-//! `hearthsound:plugin@0.5.0` WIT package.
+//! `hearthsound:plugin@0.6.0` WIT package.
 //!
 //! A plugin that searches a catalog, resolves its records, and names the cover
 //! images of what it returns implements the guest traits generated in
@@ -30,20 +30,20 @@ pub mod catalog_metadata_artwork_provider {
     wit_bindgen::generate!({
         path: "../../wit",
         inline: "
-            package hearthsound:sdk@0.5.0;
+            package hearthsound:sdk@0.6.0;
             world catalog-metadata-artwork-provider {
-                include hearthsound:plugin/catalog-provider@0.5.0;
-                export hearthsound:plugin/metadata@0.5.0;
-                export hearthsound:plugin/artwork@0.5.0;
+                include hearthsound:plugin/catalog-provider@0.6.0;
+                export hearthsound:plugin/metadata@0.6.0;
+                export hearthsound:plugin/artwork@0.6.0;
             }
         ",
         world: "hearthsound:sdk/catalog-metadata-artwork-provider",
         with: {
-            "hearthsound:plugin/types@0.5.0": hearthsound_plugin_bindings::types,
-            "hearthsound:plugin/host-log@0.5.0": hearthsound_plugin_bindings::host::log,
-            "hearthsound:plugin/host-http@0.5.0": hearthsound_plugin_bindings::host::http,
-            "hearthsound:plugin/host-kv@0.5.0": hearthsound_plugin_bindings::host::kv,
-            "hearthsound:plugin/host-config@0.5.0": hearthsound_plugin_bindings::host::config,
+            "hearthsound:plugin/types@0.6.0": hearthsound_plugin_bindings::types,
+            "hearthsound:plugin/host-log@0.6.0": hearthsound_plugin_bindings::host::log,
+            "hearthsound:plugin/host-http@0.6.0": hearthsound_plugin_bindings::host::http,
+            "hearthsound:plugin/host-kv@0.6.0": hearthsound_plugin_bindings::host::kv,
+            "hearthsound:plugin/host-config@0.6.0": hearthsound_plugin_bindings::host::config,
         },
         generate_all,
         pub_export_macro: true,
