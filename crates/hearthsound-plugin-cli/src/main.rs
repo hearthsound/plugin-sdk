@@ -144,7 +144,7 @@ struct RunArgs {
 #[derive(Debug, Args)]
 struct TestArgs {
     /// Layer whose conformance suite runs: catalog, metadata, artwork,
-    /// acquisition, scrobble, discovery or verification.
+    /// lyrics, acquisition, scrobble, discovery or verification.
     layer: String,
 
     /// Path to the plugin's `manifest.json`.

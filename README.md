@@ -3,8 +3,8 @@
 Interface definitions, a Rust SDK, and a packaging CLI for Hearthsound plugins.
 
 A Hearthsound plugin is a WebAssembly component that implements one or more of
-the server's provider layers (catalog, metadata, artwork, acquisition,
-verification, scrobble and discovery; lyrics and playlist import follow later).
+the server's provider layers (catalog, metadata, artwork, lyrics, acquisition,
+verification, scrobble and discovery; playlist import follows later).
 This repository is the single source of truth for the interface those components
 speak.
 
@@ -12,11 +12,12 @@ speak.
 
 | Path | Contents |
 |---|---|
-| `wit/` | The `hearthsound:plugin@0.6.0` WIT package. |
+| `wit/` | The `hearthsound:plugin@0.7.0` WIT package. |
 | `crates/hearthsound-plugin` | The Rust SDK a plugin depends on: the catalog provider world, host wrappers, the logging, config, HTTP and KV helpers, and the export macros. |
 | `crates/hearthsound-plugin-bindings` | The shared `types` and host-import bindings every provider world remaps to. |
 | `crates/hearthsound-plugin-metadata` | The metadata provider world. |
 | `crates/hearthsound-plugin-artwork` | The artwork provider world. |
+| `crates/hearthsound-plugin-lyrics` | The lyrics provider world. |
 | `crates/hearthsound-plugin-metadata-artwork` | The metadata and artwork provider world. |
 | `crates/hearthsound-plugin-catalog-artwork` | The catalog and artwork provider world. |
 | `crates/hearthsound-plugin-catalog-metadata-artwork` | The catalog, metadata and artwork provider world. |
@@ -33,14 +34,14 @@ Add the SDK as a dependency and export a provider:
 
 ```toml
 [dependencies]
-hearthsound-plugin = { git = "https://github.com/hearthsound/plugin-sdk", tag = "v0.6.0" }
+hearthsound-plugin = { git = "https://github.com/hearthsound/plugin-sdk", tag = "v0.7.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
 
 The SDK and `hsplugin` check the API version they were built against. A plugin
 for `hearthsound:plugin@0.4.0` is built and checked with `tag = "v0.4.0"`; the
-server loads 0.6.0, 0.5.0 and 0.4.0 components.
+server loads 0.7.0, 0.6.0, 0.5.0 and 0.4.0 components.
 
 One export macro per provider layer:
 
@@ -48,6 +49,7 @@ One export macro per provider layer:
 hearthsound_plugin::export_catalog_provider!(MyCatalog);
 hearthsound_plugin::export_metadata_provider!(MyMetadata);
 hearthsound_plugin::export_artwork_provider!(MyArtwork);
+hearthsound_plugin::export_lyrics_provider!(MyLyrics);
 hearthsound_plugin::export_acquisition_provider!(MyAcquisition);
 hearthsound_plugin::export_process_acquisition_provider!(MyToolAcquisition);
 hearthsound_plugin::export_verification_provider!(MyVerification);
@@ -65,6 +67,7 @@ A plugin implements the guest traits of the world it exports, which it finds
 under `hearthsound_plugin::catalog_provider`,
 `hearthsound_plugin::metadata_provider`,
 `hearthsound_plugin::artwork_provider`,
+`hearthsound_plugin::lyrics_provider`,
 `hearthsound_plugin::metadata_artwork_provider`,
 `hearthsound_plugin::catalog_artwork_provider`,
 `hearthsound_plugin::acquisition_provider`,
@@ -97,7 +100,7 @@ See `hearthsound/plugin-template-rust` for a ready-to-fork project.
 the repository head with:
 
 ```console
-cargo install --locked --git https://github.com/hearthsound/plugin-sdk --tag v0.6.0 hearthsound-plugin-cli
+cargo install --locked --git https://github.com/hearthsound/plugin-sdk --tag v0.7.0 hearthsound-plugin-cli
 ```
 
 Every command takes `--manifest <PATH>` (default `manifest.json`). Commands that
@@ -153,7 +156,7 @@ hsplugin run catalog.search --input search.json --config config.json
 ```
 
 Calls one function, named `<capability>.<function>` with the WIT names, through
-the mock host. The capabilities are `catalog`, `metadata`, `artwork`,
+the mock host. The capabilities are `catalog`, `metadata`, `artwork`, `lyrics`,
 `acquisition`, `verification`, `scrobble`, `discovery`, `account-link` and
 `lifecycle`.
 
@@ -209,8 +212,8 @@ hsplugin test catalog --manifest manifest.json --config config.json
 ```
 
 Runs a layer's conformance suite against the built component through the mock
-host. The layer is `catalog`, `metadata`, `artwork`, `acquisition`, `scrobble`,
-`discovery` or `verification`. Each check prints one line, `ok <n>: <check>` or
+host. The layer is `catalog`, `metadata`, `artwork`, `lyrics`, `acquisition`,
+`scrobble`, `discovery` or `verification`. Each check prints one line, `ok <n>: <check>` or
 `error <n>: <check>: <detail>`, in order. The command exits 0 when every check
 passes and 1 otherwise. A layer the component does not export fails each of its
 checks with `component does not export ...`.
@@ -241,6 +244,10 @@ Checks, by suite:
  result, and none is allowed.
 - `artwork` (4 checks): `find-artwork` for track, album and artist subjects
  returns a list or `not-found`; a playlist subject returns an empty list.
+- `lyrics` (2 checks): `find-lyrics` for a known track answers with documents
+ that have text, flags the track as instrumental with no documents, or reports
+ a known error (`not-found`, `unavailable`, `rate-limited`); a request with no
+ title and no artists answers without trapping.
 - `acquisition` (4 checks): `get-capabilities` lists granularities, and one of
  them is `track` or `album`; `start-search` on a generic query of the chosen
  granularity returns a token; `poll-search` reaches `complete` or a provider

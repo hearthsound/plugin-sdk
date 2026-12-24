@@ -22,10 +22,11 @@ use crate::values::{arguments, val_to_json};
 
 /// Capability names accepted as the first half of a `run` target. `lifecycle`
 /// is the base interface every provider world exports.
-const CAPABILITIES: [&str; 9] = [
+const CAPABILITIES: [&str; 10] = [
     "catalog",
     "metadata",
     "artwork",
+    "lyrics",
     "acquisition",
     "verification",
     "scrobble",
@@ -120,9 +121,9 @@ impl Session {
     ///
     /// # Parameters
     ///
-    /// - `capability`: one of `catalog`, `metadata`, `artwork`, `acquisition`,
-    ///   `verification`, `scrobble`, `discovery`, `account-link` or
-    ///   `lifecycle`.
+    /// - `capability`: one of `catalog`, `metadata`, `artwork`, `lyrics`,
+    ///   `acquisition`, `verification`, `scrobble`, `discovery`, `account-link`
+    ///   or `lifecycle`.
     /// - `function`: the WIT function name, in kebab-case or snake_case.
     /// - `input`: the JSON arguments. A single-parameter function takes its
     ///   argument directly; a function with several parameters takes an object
@@ -154,7 +155,7 @@ impl Session {
         if !CAPABILITIES.contains(&capability) {
             return Err(format!("unknown capability `{capability}`"));
         }
-        let interface = format!("hearthsound:plugin/{capability}@0.6.0");
+        let interface = format!("hearthsound:plugin/{capability}@0.7.0");
         let name = function.replace('_', "-");
         let interface_index = self
             .instance

@@ -1,0 +1,41 @@
+//! The lyrics provider world of the `hearthsound:plugin@0.7.0` WIT package.
+//!
+//! A lyrics plugin implements the guest trait generated in
+//! [`lyrics_provider`] and hands its type to the export macro; plugins depend
+//! on `hearthsound-plugin`, which re-exports this module as
+//! `hearthsound_plugin::lyrics_provider` and the macro as
+//! `hearthsound_plugin::export_lyrics_provider!`.
+//!
+//! The world lives in its own crate on purpose: wit-bindgen exports the CABI
+//! macro of an exported interface under a name derived from that interface, and
+//! every provider world exports `lifecycle`, so two worlds cannot share a
+//! crate.
+
+/// The lyrics provider world and its export macro.
+///
+/// The generated module tree contains the guest traits a lyrics plugin
+/// implements under `exports::hearthsound::plugin::{lyrics, lifecycle}`, plus
+/// the `export_lyrics_provider` macro that wires a type implementing them into
+/// the component's exports.
+///
+/// The world's `use`d types and host imports are remapped to
+/// `hearthsound-plugin-bindings`, so the records in `hearthsound_plugin::types`
+/// are the same Rust types the guest trait takes and returns.
+#[allow(missing_docs, unsafe_code, clippy::all)]
+pub mod lyrics_provider {
+    wit_bindgen::generate!({
+        path: "../../wit",
+        world: "hearthsound:plugin/lyrics-provider",
+        with: {
+            "hearthsound:plugin/types@0.7.0": hearthsound_plugin_bindings::types,
+            "hearthsound:plugin/host-log@0.7.0": hearthsound_plugin_bindings::host::log,
+            "hearthsound:plugin/host-http@0.7.0": hearthsound_plugin_bindings::host::http,
+            "hearthsound:plugin/host-kv@0.7.0": hearthsound_plugin_bindings::host::kv,
+            "hearthsound:plugin/host-config@0.7.0": hearthsound_plugin_bindings::host::config,
+        },
+        generate_all,
+        pub_export_macro: true,
+        export_macro_name: "export_lyrics_provider",
+        default_bindings_module: "hearthsound_plugin::lyrics_provider",
+    });
+}

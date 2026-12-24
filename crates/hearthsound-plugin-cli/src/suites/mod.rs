@@ -12,6 +12,7 @@ mod artwork;
 mod catalog;
 mod discovery;
 mod helpers;
+mod lyrics;
 mod metadata;
 mod scrobble;
 mod verification;
@@ -25,10 +26,11 @@ use crate::check;
 use crate::run::{Session, read_json, with_defaults};
 
 /// The layers that have a conformance suite.
-const LAYERS: [&str; 7] = [
+const LAYERS: [&str; 8] = [
     "catalog",
     "metadata",
     "artwork",
+    "lyrics",
     "acquisition",
     "scrobble",
     "discovery",
@@ -120,8 +122,8 @@ impl Report {
 /// - `manifest_path`: path to the plugin's `manifest.json`.
 /// - `wasm`: explicit component path, or `None` to find the build output.
 /// - `config_path`: optional JSON file with the server-scoped configuration.
-/// - `layer`: one of `catalog`, `metadata`, `artwork`, `acquisition`,
-///   `scrobble`, `discovery` or `verification`.
+/// - `layer`: one of `catalog`, `metadata`, `artwork`, `lyrics`,
+///   `acquisition`, `scrobble`, `discovery` or `verification`.
 /// - `tools`: executable paths keyed by tool name for `host-process`, so an
 ///   acquisition suite runs a plugin that spawns a tool instead of reporting it
 ///   as `not-configured`.
@@ -155,6 +157,7 @@ pub fn test(
         "catalog" => catalog::run(&mut session, &config, &mut report),
         "metadata" => metadata::run(&mut session, &mut report),
         "artwork" => artwork::run(&mut session, &mut report),
+        "lyrics" => lyrics::run(&mut session, &mut report),
         "acquisition" => acquisition::run(&mut session, &mut report),
         "scrobble" => scrobble::run(&mut session, &mut report),
         "discovery" => discovery::run(&mut session, &mut report),

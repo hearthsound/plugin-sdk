@@ -217,10 +217,11 @@ fn world_for(provides: &[String]) -> Result<&'static str, String> {
         "catalog" => Ok("catalog-provider"),
         "metadata" => Ok("metadata-provider"),
         "artwork" => Ok("artwork-provider"),
+        "lyrics" => Ok("lyrics-provider"),
         "acquisition" => Ok("acquisition-provider"),
         _ => Err(format!(
             "layer `{layer}` has no provider world to build against; \
-             use catalog, metadata, artwork or acquisition"
+             use catalog, metadata, artwork, lyrics or acquisition"
         )),
     }
 }

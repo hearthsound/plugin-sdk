@@ -1,7 +1,7 @@
 //! Rust SDK for building Hearthsound plugins.
 //!
 //! A Hearthsound plugin is a WebAssembly component that speaks the
-//! `hearthsound:plugin@0.6.0` WIT package. This crate re-exports the bindings
+//! `hearthsound:plugin@0.7.0` WIT package. This crate re-exports the bindings
 //! for that package, generates the catalog world, and provides the host-import
 //! wrappers and logging macros a plugin implementation needs. It is the only
 //! crate a plugin depends on.
@@ -18,6 +18,8 @@
 //! - [`artwork_provider`] and [`export_artwork_provider!`](crate::export_artwork_provider)
 //!   for the `artwork` layer: cover images for albums and portraits for
 //!   artists.
+//! - [`lyrics_provider`] and [`export_lyrics_provider!`](crate::export_lyrics_provider)
+//!   for the `lyrics` layer: synced or plain song lyrics.
 //! - [`acquisition_provider`] and [`export_acquisition_provider!`](crate::export_acquisition_provider)
 //!   for the `acquisition` layer, the only one that also imports
 //!   [`host::files`].
@@ -60,6 +62,7 @@
 //! | `hearthsound-plugin-bindings` | The `types` interface, the host imports, `host-files` and `host-process` |
 //! | `hearthsound-plugin-metadata` | The `metadata` provider world |
 //! | `hearthsound-plugin-artwork` | The `artwork` provider world |
+//! | `hearthsound-plugin-lyrics` | The `lyrics` provider world |
 //! | `hearthsound-plugin-metadata-artwork` | The `metadata` and `artwork` provider world |
 //! | `hearthsound-plugin-catalog-artwork` | The `catalog` and `artwork` provider world |
 //! | `hearthsound-plugin-catalog-metadata-artwork` | The `catalog`, `metadata` and `artwork` provider world |
@@ -103,7 +106,7 @@
 //!
 //! See `examples/hello-catalog` in this repository for a complete plugin.
 
-/// Shared record types of the `hearthsound:plugin@0.6.0` package.
+/// Shared record types of the `hearthsound:plugin@0.7.0` package.
 ///
 /// This re-exports the generated `types` interface, which holds the records
 /// every provider interface shares: `IdPair`, `ArtistCredit`, `Image`,
@@ -137,11 +140,11 @@ pub mod catalog_provider {
         path: "../../wit",
         world: "hearthsound:plugin/catalog-provider",
         with: {
-            "hearthsound:plugin/types@0.6.0": hearthsound_plugin_bindings::types,
-            "hearthsound:plugin/host-log@0.6.0": hearthsound_plugin_bindings::host::log,
-            "hearthsound:plugin/host-http@0.6.0": hearthsound_plugin_bindings::host::http,
-            "hearthsound:plugin/host-kv@0.6.0": hearthsound_plugin_bindings::host::kv,
-            "hearthsound:plugin/host-config@0.6.0": hearthsound_plugin_bindings::host::config,
+            "hearthsound:plugin/types@0.7.0": hearthsound_plugin_bindings::types,
+            "hearthsound:plugin/host-log@0.7.0": hearthsound_plugin_bindings::host::log,
+            "hearthsound:plugin/host-http@0.7.0": hearthsound_plugin_bindings::host::http,
+            "hearthsound:plugin/host-kv@0.7.0": hearthsound_plugin_bindings::host::kv,
+            "hearthsound:plugin/host-config@0.7.0": hearthsound_plugin_bindings::host::config,
         },
         generate_all,
         pub_export_macro: true,
@@ -228,6 +231,36 @@ pub use hearthsound_plugin_artwork::artwork_provider;
 /// ```
 #[doc(inline)]
 pub use artwork_provider::export_artwork_provider;
+
+/// The lyrics provider world and its export macro.
+///
+/// The generated module tree contains the guest traits a lyrics plugin
+/// implements under `exports::hearthsound::plugin::{lyrics, lifecycle}`, plus
+/// the [`export_lyrics_provider!`](crate::export_lyrics_provider) macro that
+/// wires a type implementing them into the component's exports. The `lyrics`
+/// layer answers synced or plain lyrics for a track.
+#[doc(inline)]
+pub use hearthsound_plugin_lyrics::lyrics_provider;
+
+/// Wires a lyrics provider into the component's exports.
+///
+/// Pass a type that implements the
+/// `lyrics_provider::exports::hearthsound::plugin::lifecycle::Guest` and
+/// `lyrics_provider::exports::hearthsound::plugin::lyrics::Guest` traits. The
+/// macro expands to the `#[unsafe(no_mangle)]` entry points the component model
+/// expects.
+///
+/// # Example
+///
+/// ```ignore
+/// struct MyLyrics;
+/// // impl ...::lifecycle::Guest for MyLyrics {}
+/// // impl ...::lyrics::Guest for MyLyrics {}
+///
+/// hearthsound_plugin::export_lyrics_provider!(MyLyrics);
+/// ```
+#[doc(inline)]
+pub use lyrics_provider::export_lyrics_provider;
 
 /// The metadata and artwork provider world and its export macro.
 ///

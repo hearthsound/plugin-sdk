@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Added
+
+- Lyrics layer: `lyrics` interface, `lyrics-provider` world,
+  `hearthsound-plugin-lyrics` guest crate, `hsplugin test --layer lyrics`.
+
 ## [0.6.0] - 2026-12-22
 
 ### Added
@@ -208,7 +215,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An `hsplugin pack` subcommand that writes a validated plugin to a
   `.hsplugin` archive.
 
-[Unreleased]: https://github.com/hearthsound/plugin-sdk/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/hearthsound/plugin-sdk/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.7.0
 [0.6.0]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.6.0
 [0.5.1]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.5.1
 [0.5.0]: https://github.com/hearthsound/plugin-sdk/releases/tag/v0.5.0
