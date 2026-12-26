@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-26
+
+### Added
+
+- Discovery-only world `hearthsound-plugin-discovery` and catalog, artwork and
+  discovery world `hearthsound-plugin-catalog-artwork-discovery`, with their
+  export macros.
+
 ## [0.8.0] - 2026-12-25
 
 ### Added

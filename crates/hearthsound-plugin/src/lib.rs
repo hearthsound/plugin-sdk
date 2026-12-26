@@ -44,6 +44,12 @@
 //!   [`export_catalog_metadata_artwork_provider!`](crate::export_catalog_metadata_artwork_provider)
 //!   for a plugin that covers catalog, metadata and artwork at once, the way a
 //!   full music database plugin does.
+//! - [`discovery_provider`] and
+//!   [`export_discovery_provider!`](crate::export_discovery_provider) for a
+//!   plugin that only suggests similar music, popular songs and playlists.
+//! - [`catalog_artwork_discovery_provider`] and
+//!   [`export_catalog_artwork_discovery_provider!`](crate::export_catalog_artwork_discovery_provider)
+//!   for a plugin whose catalog also finds artwork and suggests similar music.
 //!
 //! The shared [`types`] module and the [`host`] imports are generated once in
 //! `hearthsound-plugin-bindings`, and every world remaps its imports there, so a
@@ -66,6 +72,8 @@
 //! | `hearthsound-plugin-metadata-artwork` | The `metadata` and `artwork` provider world |
 //! | `hearthsound-plugin-catalog-artwork` | The `catalog` and `artwork` provider world |
 //! | `hearthsound-plugin-catalog-metadata-artwork` | The `catalog`, `metadata` and `artwork` provider world |
+//! | `hearthsound-plugin-discovery` | The `discovery` provider world |
+//! | `hearthsound-plugin-catalog-artwork-discovery` | The `catalog`, `artwork` and `discovery` provider world |
 //! | `hearthsound-plugin-acquisition` | The `acquisition` provider world |
 //! | `hearthsound-plugin-process-acquisition` | The `acquisition` provider world with the `host-process` import |
 //! | `hearthsound-plugin-verification` | The `verification` provider world |
@@ -354,6 +362,71 @@ pub use hearthsound_plugin_catalog_metadata_artwork::catalog_metadata_artwork_pr
 /// ```
 #[doc(inline)]
 pub use catalog_metadata_artwork_provider::export_catalog_metadata_artwork_provider;
+
+/// The discovery provider world and its export macro.
+///
+/// The generated module tree contains the guest traits a discovery plugin
+/// implements under `exports::hearthsound::plugin::{discovery, lifecycle}`, plus
+/// the [`export_discovery_provider!`](crate::export_discovery_provider) macro
+/// that wires a type implementing them into the component's exports. The
+/// `discovery` layer suggests similar tracks and artists, popular tracks, genre
+/// top tracks and generated playlists.
+#[doc(inline)]
+pub use hearthsound_plugin_discovery::discovery_provider;
+
+/// Wires a discovery provider into the component's exports.
+///
+/// Pass a type that implements the
+/// `discovery_provider::exports::hearthsound::plugin::lifecycle::Guest` and
+/// `discovery_provider::exports::hearthsound::plugin::discovery::Guest` traits.
+/// The macro expands to the `#[unsafe(no_mangle)]` entry points the component
+/// model expects.
+///
+/// # Example
+///
+/// ```ignore
+/// struct MyDiscovery;
+/// // impl ...::lifecycle::Guest for MyDiscovery {}
+/// // impl ...::discovery::Guest for MyDiscovery {}
+///
+/// hearthsound_plugin::export_discovery_provider!(MyDiscovery);
+/// ```
+#[doc(inline)]
+pub use discovery_provider::export_discovery_provider;
+
+/// The catalog, artwork and discovery provider world and its export macro.
+///
+/// The generated module tree contains the guest traits a plugin that serves
+/// catalog, artwork and discovery implements under
+/// `exports::hearthsound::plugin::{catalog, artwork, discovery, lifecycle}`,
+/// plus the
+/// [`export_catalog_artwork_discovery_provider!`](crate::export_catalog_artwork_discovery_provider)
+/// macro that wires a type implementing them into the component's exports.
+#[doc(inline)]
+pub use hearthsound_plugin_catalog_artwork_discovery::catalog_artwork_discovery_provider;
+
+/// Wires a catalog, artwork and discovery provider into the component's
+/// exports.
+///
+/// Pass a type that implements the
+/// `catalog_artwork_discovery_provider::exports::hearthsound::plugin::lifecycle::Guest`,
+/// `...::catalog::Guest`, `...::artwork::Guest` and `...::discovery::Guest`
+/// traits. The macro expands to the `#[unsafe(no_mangle)]` entry points the
+/// component model expects.
+///
+/// # Example
+///
+/// ```ignore
+/// struct MyCatalogArtworkDiscovery;
+/// // impl ...::lifecycle::Guest for MyCatalogArtworkDiscovery {}
+/// // impl ...::catalog::Guest for MyCatalogArtworkDiscovery {}
+/// // impl ...::artwork::Guest for MyCatalogArtworkDiscovery {}
+/// // impl ...::discovery::Guest for MyCatalogArtworkDiscovery {}
+///
+/// hearthsound_plugin::export_catalog_artwork_discovery_provider!(MyCatalogArtworkDiscovery);
+/// ```
+#[doc(inline)]
+pub use catalog_artwork_discovery_provider::export_catalog_artwork_discovery_provider;
 
 /// The acquisition provider world and its export macro.
 ///

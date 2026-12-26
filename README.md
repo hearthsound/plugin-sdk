@@ -21,6 +21,8 @@ speak.
 | `crates/hearthsound-plugin-metadata-artwork` | The metadata and artwork provider world. |
 | `crates/hearthsound-plugin-catalog-artwork` | The catalog and artwork provider world. |
 | `crates/hearthsound-plugin-catalog-metadata-artwork` | The catalog, metadata and artwork provider world. |
+| `crates/hearthsound-plugin-discovery` | The discovery provider world. |
+| `crates/hearthsound-plugin-catalog-artwork-discovery` | The catalog, artwork and discovery provider world. |
 | `crates/hearthsound-plugin-acquisition` | The acquisition provider world. |
 | `crates/hearthsound-plugin-process-acquisition` | The acquisition provider world with the `host-process` import, for plugins that run a configured tool. |
 | `crates/hearthsound-plugin-verification` | The verification provider world. |
@@ -34,7 +36,7 @@ Add the SDK as a dependency and export a provider:
 
 ```toml
 [dependencies]
-hearthsound-plugin = { git = "https://github.com/hearthsound/plugin-sdk", tag = "v0.8.0" }
+hearthsound-plugin = { git = "https://github.com/hearthsound/plugin-sdk", tag = "v0.8.1" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
@@ -100,7 +102,7 @@ See `hearthsound/plugin-template-rust` for a ready-to-fork project.
 the repository head with:
 
 ```console
-cargo install --locked --git https://github.com/hearthsound/plugin-sdk --tag v0.8.0 hearthsound-plugin-cli
+cargo install --locked --git https://github.com/hearthsound/plugin-sdk --tag v0.8.1 hearthsound-plugin-cli
 ```
 
 Every command takes `--manifest <PATH>` (default `manifest.json`). Commands that
