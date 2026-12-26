@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-25
+
+### Added
+
+- Discovery `genre-top-tracks` and `genre-top-artists`; WIT package 0.8.0.
+
 ## [0.7.0] - 2026-12-23
 
 ### Added

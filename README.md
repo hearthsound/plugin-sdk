@@ -12,7 +12,7 @@ speak.
 
 | Path | Contents |
 |---|---|
-| `wit/` | The `hearthsound:plugin@0.7.0` WIT package. |
+| `wit/` | The `hearthsound:plugin@0.8.0` WIT package. |
 | `crates/hearthsound-plugin` | The Rust SDK a plugin depends on: the catalog provider world, host wrappers, the logging, config, HTTP and KV helpers, and the export macros. |
 | `crates/hearthsound-plugin-bindings` | The shared `types` and host-import bindings every provider world remaps to. |
 | `crates/hearthsound-plugin-metadata` | The metadata provider world. |
@@ -34,14 +34,14 @@ Add the SDK as a dependency and export a provider:
 
 ```toml
 [dependencies]
-hearthsound-plugin = { git = "https://github.com/hearthsound/plugin-sdk", tag = "v0.7.0" }
+hearthsound-plugin = { git = "https://github.com/hearthsound/plugin-sdk", tag = "v0.8.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
 
 The SDK and `hsplugin` check the API version they were built against. A plugin
 for `hearthsound:plugin@0.4.0` is built and checked with `tag = "v0.4.0"`; the
-server loads 0.7.0, 0.6.0, 0.5.0 and 0.4.0 components.
+server loads 0.8.0, 0.7.0, 0.6.0, 0.5.0 and 0.4.0 components.
 
 One export macro per provider layer:
 
@@ -100,7 +100,7 @@ See `hearthsound/plugin-template-rust` for a ready-to-fork project.
 the repository head with:
 
 ```console
-cargo install --locked --git https://github.com/hearthsound/plugin-sdk --tag v0.7.0 hearthsound-plugin-cli
+cargo install --locked --git https://github.com/hearthsound/plugin-sdk --tag v0.8.0 hearthsound-plugin-cli
 ```
 
 Every command takes `--manifest <PATH>` (default `manifest.json`). Commands that

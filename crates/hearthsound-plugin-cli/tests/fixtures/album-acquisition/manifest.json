@@ -7,7 +7,7 @@
   "authors": ["Hearthsound contributors"],
   "license": "MIT OR Apache-2.0",
   "homepage": "https://github.com/hearthsound/plugin-sdk",
-  "api": "hearthsound:plugin@0.7.0",
+  "api": "hearthsound:plugin@0.8.0",
   "provides": ["acquisition"],
   "permissions": {},
   "config": {

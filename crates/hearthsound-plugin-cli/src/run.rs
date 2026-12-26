@@ -155,7 +155,7 @@ impl Session {
         if !CAPABILITIES.contains(&capability) {
             return Err(format!("unknown capability `{capability}`"));
         }
-        let interface = format!("hearthsound:plugin/{capability}@0.7.0");
+        let interface = format!("hearthsound:plugin/{capability}@0.8.0");
         let name = function.replace('_', "-");
         let interface_index = self
             .instance

@@ -12,7 +12,7 @@ use wasmtime::component::Component;
 use wasmtime::component::types::ComponentItem;
 
 /// Version of the `hearthsound:plugin` package every plugin targets.
-pub(crate) const API_VERSION: &str = "0.7.0";
+pub(crate) const API_VERSION: &str = "0.8.0";
 
 /// Host interfaces every plugin may import.
 const COMMON_HOST_INTERFACES: [&str; 5] = [
@@ -30,7 +30,7 @@ const HOST_FILES: &str = "hearthsound:plugin/host-files";
 const HOST_PROCESS: &str = "hearthsound:plugin/host-process";
 
 /// The supported plugin API version, as it appears in a manifest.
-const SUPPORTED_API: &str = "hearthsound:plugin@0.7.0";
+const SUPPORTED_API: &str = "hearthsound:plugin@0.8.0";
 
 /// WASI packages plugins may import, provided by `wasmtime-wasi`.
 const WASI_PACKAGES: [&str; 6] = [
@@ -287,8 +287,8 @@ mod tests {
             &engine,
             &[],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/artwork@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/artwork@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&["artwork"], &[]));
@@ -303,8 +303,8 @@ mod tests {
             &engine,
             &[],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/artwork@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/artwork@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&[], &[]));
@@ -325,7 +325,7 @@ mod tests {
             &engine,
             &[],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
                 "hearthsound:plugin/artwork@0.1.0",
             ],
         );
@@ -333,7 +333,7 @@ mod tests {
         assert!(
             errors
                 .iter()
-                .any(|error| error.contains("is not built for `hearthsound:plugin@0.7.0`")),
+                .any(|error| error.contains("is not built for `hearthsound:plugin@0.8.0`")),
             "{errors:?}"
         );
     }
@@ -352,13 +352,13 @@ mod tests {
             ],
         );
         let manifest = json!({
-            "api": "hearthsound:plugin@0.7.0",
+            "api": "hearthsound:plugin@0.8.0",
             "provides": ["catalog"],
         });
         let errors = errors(&component, &manifest);
         assert!(
             errors.iter().any(|error| error
-                .contains("component export `hearthsound:plugin/catalog@0.3.0` is not built for `hearthsound:plugin@0.7.0`")),
+                .contains("component export `hearthsound:plugin/catalog@0.3.0` is not built for `hearthsound:plugin@0.8.0`")),
             "{errors:?}"
         );
     }
@@ -371,9 +371,9 @@ mod tests {
             &engine,
             &[],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/scrobble@0.7.0",
-                "hearthsound:plugin/account-link@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/scrobble@0.8.0",
+                "hearthsound:plugin/account-link@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&["scrobble"], &[]));
@@ -388,9 +388,9 @@ mod tests {
             &engine,
             &[],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/discovery@0.7.0",
-                "hearthsound:plugin/account-link@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/discovery@0.8.0",
+                "hearthsound:plugin/account-link@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&["discovery"], &[]));
@@ -405,9 +405,9 @@ mod tests {
             &engine,
             &[],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/catalog@0.7.0",
-                "hearthsound:plugin/account-link@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/catalog@0.8.0",
+                "hearthsound:plugin/account-link@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&["catalog"], &[]));
@@ -425,10 +425,10 @@ mod tests {
         let engine = Engine::default();
         let component = component(
             &engine,
-            &["hearthsound:plugin/host-process@0.7.0"],
+            &["hearthsound:plugin/host-process@0.8.0"],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/acquisition@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/acquisition@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&["acquisition"], &["yt-dlp"]));
@@ -441,10 +441,10 @@ mod tests {
         let engine = Engine::default();
         let component = component(
             &engine,
-            &["hearthsound:plugin/host-process@0.7.0"],
+            &["hearthsound:plugin/host-process@0.8.0"],
             &[
-                "hearthsound:plugin/lifecycle@0.7.0",
-                "hearthsound:plugin/acquisition@0.7.0",
+                "hearthsound:plugin/lifecycle@0.8.0",
+                "hearthsound:plugin/acquisition@0.8.0",
             ],
         );
         let errors = errors(&component, &manifest(&["acquisition"], &[]));
@@ -463,8 +463,8 @@ mod tests {
         let engine = Engine::default();
         let component = component(
             &engine,
-            &["hearthsound:plugin/host-process@0.7.0"],
-            &["hearthsound:plugin/lifecycle@0.7.0"],
+            &["hearthsound:plugin/host-process@0.8.0"],
+            &["hearthsound:plugin/lifecycle@0.8.0"],
         );
         let errors = errors(&component, &manifest(&[], &["yt-dlp"]));
         assert!(
